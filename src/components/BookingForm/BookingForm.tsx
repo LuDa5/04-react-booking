@@ -1,12 +1,22 @@
 import styles from "./BookingForm.module.css";
+import type { Room } from "@/types/room";
 
-export function BookingForm() {
+type BookingFromProps = {
+  rooms: Room[];
+};
+
+export function BookingForm({ rooms }: BookingFromProps) {
   return (
     <form className={styles.form} noValidate>
       <div className={styles.field}>
         <label className={styles.label}>Room</label>
-        <select className={styles.input}>
+        <select className={styles.input} defaultValue="">
           <option value="">Select a room</option>
+          {rooms.map((room) => (
+            <option key={room.id} value={room.name}>
+              {room.name} ({room.capacity} guests, {room.price} грн/night)
+            </option>
+          ))}
         </select>
       </div>
 
