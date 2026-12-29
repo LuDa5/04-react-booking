@@ -30,7 +30,7 @@ const bookingSchema = z.object({
     }),
   guests: z.coerce.number().min(1, { error: "At least 1 guest" }),
   mealPlan: z.string().min(1, { error: "Choose a meal plan" }),
-  extras: z.array(z.string()).optional().default([]),
+  extras: z.array(z.string()),
   comment: z.string().trim().max(200, { error: "Up to 200 characters" }),
 });
 
